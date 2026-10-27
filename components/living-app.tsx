@@ -38,7 +38,7 @@ import {
   type Category,
 } from "@/lib/catalog";
 import { AnalyticsWorkspace } from "./analytics-workspace";
-import { GuideAvatar } from "./guide-avatar";
+import { CitySkyline } from "./city-skyline";
 type PublicProgram = Omit<Program, "raw">;
 type Answer = {
   answer: string;
@@ -320,25 +320,7 @@ export function LivingApp({
                   <span>Explore {programs.length} public programs</span>
                 </div>
               </div>
-              <div className="hero-art" aria-hidden="true">
-                <GuideAvatar />
-                <span className="orbit orbit-one" />
-                <span className="orbit orbit-two" />
-                <span className="art-spark">✳</span>
-                <div className="art-bubble">
-                  <span className="bubble-icon">
-                    <AudioLines size={25} />
-                  </span>
-                  <span>
-                    Hi, neighbor.<small>Let’s find your next good thing.</small>
-                  </span>
-                  <span className="bubble-dot" />
-                </div>
-                <div className="art-tag">
-                  <span>✦</span> PUBLIC DATA, HUMAN CONVERSATIONS
-                </div>
-                <span className="art-cross">+</span>
-              </div>
+              <CitySkyline />
             </section>
             <div className="search-section">
               <div className="search-box">

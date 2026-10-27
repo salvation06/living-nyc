@@ -1281,3 +1281,82 @@ footer > div {
 .bi-heading h1 em {
   margin-left: 0.15em;
 }
+
+/* Manhattan at night: decorative backdrop, with a quiet motion budget. */
+.hero .hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 610px;
+}
+.city-skyline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.85;
+  mask-image: linear-gradient(90deg, transparent, #0005 35%, black 65%);
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    #0b0e17 5%,
+    #0b0e17dd 35%,
+    transparent 76%
+  );
+}
+.city-lights {
+  animation: city-glow 6s ease-in-out infinite alternate;
+}
+.city-haze {
+  animation: city-breathe 14s ease-in-out infinite alternate;
+  transform-origin: 75% 80%;
+}
+.city-traffic {
+  animation: city-drive 18s linear infinite;
+}
+@keyframes city-glow {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes city-breathe {
+  to {
+    opacity: 0.5;
+    transform: scale(1.07);
+  }
+}
+@keyframes city-drive {
+  from {
+    transform: translateX(-250px);
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 0.8;
+  }
+  to {
+    transform: translateX(230px);
+    opacity: 0;
+  }
+}
+@media (max-width: 650px) {
+  .city-skyline {
+    opacity: 0.45;
+    mask-image: linear-gradient(90deg, transparent, black);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .city-skyline * {
+    animation: none !important;
+  }
+}
