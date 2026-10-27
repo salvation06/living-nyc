@@ -5,6 +5,26 @@ import "./globals.css";
 import "./analytics.css";
 import "./theme.css";
 export const metadata: Metadata = {
+  icons: {
+    icon: [
+      {
+        url: "/favicon.ico?v=pink-1",
+        type: "image/x-icon",
+        sizes: "16x16 32x32 48x48 64x64 128x128 256x256",
+      },
+      {
+        url: "/living-nyc-icon.png?v=pink-1",
+        type: "image/png",
+        sizes: "512x512",
+      },
+    ],
+    shortcut: "/favicon.ico?v=pink-1",
+    apple: {
+      url: "/apple-touch-icon.png?v=pink-1",
+      sizes: "180x180",
+      type: "image/png",
+    },
+  },
   title: "Living NYC — a little help, a real conversation.",
   description:
     "Discover overlooked NYC programs. Talk to source-grounded guides, save useful resources, and explore the public data behind them.",
