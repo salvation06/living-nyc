@@ -9,10 +9,6 @@ export default function Page() {
       <LivingApp
         programs={programs.map(({ raw, ...p }) => p)}
         snapshot={SNAPSHOT_DATE}
-        authEnabled={Boolean(
-          process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY &&
-          process.env.CLERK_SECRET_KEY,
-        )}
       />
     </Suspense>
   );

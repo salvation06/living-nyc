@@ -1360,3 +1360,36 @@ footer > div {
     animation: none !important;
   }
 }
+.portfolio-link {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  text-align: right;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.portfolio-link strong {
+  font-weight: 750;
+}
+.portfolio-link > span {
+  color: #ff80bb;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 650;
+}
+.portfolio-link:hover > span {
+  text-decoration: underline;
+}
+.portfolio-link:focus-visible {
+  outline: 2px solid #ff80bb;
+  outline-offset: 5px;
+}
+@media (max-width: 650px) {
+  .portfolio-link {
+    font-size: 10px;
+    max-width: 190px;
+  }
+}

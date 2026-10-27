@@ -46,3 +46,8 @@ Listen/pause/resume/stop uses browser SpeechSynthesis; voices and remote process
 
 ## Verification
 Automated tests cover source IDs/provenance, normalization, safe URLs, category/search behavior, CSV formula injection, ZIP input shape, chat validation/origin checks, source-only fallback, and refusal to invent live availability. Typecheck and production build are required before release. Actual social sign-in and paid AI success must be verified separately with configured accounts.
+
+## Security release — October 27, 2026
+The public release intentionally uses source-extract responses only. The chat route cannot invoke a paid model even if Gateway credentials are present. Generative answers require a future release with shared atomic quotas, global spending/concurrency controls, and adversarial grounding evaluations. The earlier AI architecture notes describe the prior prototype integration, not active release behavior. Public navigation has no sign-in button. The case study is published at `/case-study/living-nyc-case-study.pdf` as a build-history artifact.
+
+Responses enforce nonce-based script CSP, DENY framing, and bounded streamed JSON request bodies. Inline styles remain allowed for existing charts; scripts do not permit unsafe-inline or unsafe-eval in production. CSP nonces require dynamic page rendering.

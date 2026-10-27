@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { UserButton, useUser } from "@clerk/nextjs";
+
 import {
   ArrowDownToLine,
   ArrowRight,
@@ -54,24 +54,12 @@ const iconFor = (c: string) =>
       : c === "Housing"
         ? Home
         : Compass;
-function Account() {
-  const { isSignedIn } = useUser();
-  return isSignedIn ? (
-    <UserButton />
-  ) : (
-    <Link className="account" href="/sign-in">
-      Sign in <ArrowUpRight size={15} />
-    </Link>
-  );
-}
 export function LivingApp({
   programs,
   snapshot,
-  authEnabled,
 }: {
   programs: PublicProgram[];
   snapshot: string;
-  authEnabled: boolean;
 }) {
   const router = useRouter();
   const params = useSearchParams();
@@ -258,14 +246,17 @@ export function LivingApp({
             <span className="live-dot" />
           </div>
           <div className="header-right">
-            <span className="independent">Independent civic project</span>
-            {authEnabled ? (
-              <Account />
-            ) : (
-              <Link className="account" href="/sign-in">
-                Sign in <ArrowUpRight size={15} />
-              </Link>
-            )}
+            <a
+              className="portfolio-link"
+              href="/case-study/living-nyc-case-study.pdf"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <strong>Independent Civic Portfolio Project</strong>
+              <span>
+                View Our case study <ArrowUpRight size={14} />
+              </span>
+            </a>
           </div>
         </header>
         <main id="main-content">
