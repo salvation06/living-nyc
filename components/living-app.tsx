@@ -38,6 +38,7 @@ import {
   type Category,
 } from "@/lib/catalog";
 import { AnalyticsWorkspace } from "./analytics-workspace";
+import { GuideAvatar } from "./guide-avatar";
 type PublicProgram = Omit<Program, "raw">;
 type Answer = {
   answer: string;
@@ -279,7 +280,7 @@ export function LivingApp({
             <section className="hero">
               <div className="hero-copy">
                 <div className="eyebrow">
-                  <span /> A LITTLE DISCOVERY GOES A LONG WAY
+                  <span /> YOUR CITY. A NEW SIGNAL.
                 </div>
                 <h1>
                   {view === "analytics" ? (
@@ -296,9 +297,9 @@ export function LivingApp({
                     </>
                   ) : (
                     <>
-                      Your city has more
+                      Discover.
                       <br />
-                      <em>to offer than you think.</em>
+                      <em>Ask. Unlock.</em>
                     </>
                   )}
                 </h1>
@@ -307,10 +308,20 @@ export function LivingApp({
                     ? "Look closer at the records, sources, and gaps behind the programs you discover."
                     : view === "saved"
                       ? "Keep useful programs close. Share the resources, keep your questions private."
-                      : "Discover overlooked programs, benefits, and support. Find something that speaks to your needs. Then, talk to it."}
+                      : "Real public data. Overlooked possibilities. Meet the NYC programs that can help—and have a conversation with them."}
                 </p>
+                <div className="hero-ctas">
+                  <button
+                    onClick={() => switchView("analytics")}
+                    className="hero-primary"
+                  >
+                    Enter Analytics Studio <ArrowUpRight size={17} />
+                  </button>
+                  <span>Explore {programs.length} public programs</span>
+                </div>
               </div>
               <div className="hero-art" aria-hidden="true">
+                <GuideAvatar />
                 <span className="orbit orbit-one" />
                 <span className="orbit orbit-two" />
                 <span className="art-spark">✳</span>

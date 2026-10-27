@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ClerkProvider } from "@clerk/nextjs";
 import "./globals.css";
 import "./analytics.css";
+import "./theme.css";
 export const metadata: Metadata = {
   title: "Living NYC — a little help, a real conversation.",
   description:
@@ -18,7 +19,16 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         {enabled ? (
           <ClerkProvider
             appearance={{
-              variables: { colorPrimary: "#244c3e", borderRadius: "10px" },
+              variables: {
+                colorPrimary: "#df006c",
+                colorBackground: "#141824",
+                colorForeground: "#f4f5fa",
+                colorInput: "#0e121c",
+                colorInputForeground: "#f4f5fa",
+                colorNeutral: "#ffffff",
+                colorMutedForeground: "#abb6cc",
+                borderRadius: "10px",
+              },
             }}
             localization={{
               signIn: { start: { title: "Sign in to Living NYC" } },

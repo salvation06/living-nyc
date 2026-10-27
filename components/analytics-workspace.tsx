@@ -39,13 +39,13 @@ import {
 } from "@/lib/analytics";
 type Page = "overview" | "populations" | "quality";
 const COLORS: Record<string, string> = {
-  Food: "#6b8b51",
-  Healthcare: "#c6795b",
-  Housing: "#628f9b",
-  Transportation: "#d1a245",
-  Money: "#8b7fa9",
-  Family: "#b69676",
-  Education: "#719c87",
+  Food: "#57dfb7",
+  Healthcare: "#ff559d",
+  Housing: "#5ac8fa",
+  Transportation: "#f4c66a",
+  Money: "#a28bff",
+  Family: "#ff9d76",
+  Education: "#79a1ff",
 };
 const FIELD_LABELS = {
   eligibility: "Eligibility",
@@ -536,7 +536,7 @@ export function AnalyticsWorkspace({
                   <Bars
                     groups={populationFacet.slice(0, 8)}
                     selected={f.population}
-                    color="#78957b"
+                    color="#a28bff"
                     onSelect={(name) =>
                       change("population", f.population === name ? "" : name)
                     }
@@ -614,8 +614,8 @@ export function AnalyticsWorkspace({
                                     aria-label={`${g.name}, ${c}: ${n} programs`}
                                     title={`${g.name} · ${c}: ${n}`}
                                     style={{
-                                      background: `rgba(86,128,101,${n ? Math.min(0.16 + n * 0.065, 0.85) : 0.035})`,
-                                      color: n > 8 ? "#fff" : "#35533e",
+                                      background: `rgba(255,8,125,${n ? Math.min(0.14 + n * 0.065, 0.8) : 0.035})`,
+                                      color: n ? "#fff" : "#79849e",
                                     }}
                                     onClick={() =>
                                       setF((old) => ({
@@ -648,7 +648,7 @@ export function AnalyticsWorkspace({
                   <Bars
                     groups={agencyGroups.slice(0, 8)}
                     selected={f.agency}
-                    color="#8398ae"
+                    color="#5ac8fa"
                     onSelect={(name) =>
                       change("agency", f.agency === name ? "" : name)
                     }
@@ -766,7 +766,7 @@ export function AnalyticsWorkspace({
                       }).length,
                     }))}
                     selected=""
-                    color="#be9366"
+                    color="#f4c66a"
                     onSelect={(name) => {
                       if (name === "Future date") {
                         const tomorrow = new Date(
@@ -1114,7 +1114,7 @@ function Donut({
             cx="100"
             cy="100"
             r="72"
-            stroke="#edf0e8"
+            stroke="#252b3a"
             strokeWidth="27"
             fill="none"
           />
@@ -1131,7 +1131,7 @@ function Donut({
                   cy="100"
                   r="72"
                   fill="none"
-                  stroke={COLORS[g.name] || ["#6d957b", "#d6ad76"][i % 2]}
+                  stroke={COLORS[g.name] || ["#57dfb7", "#ff559d"][i % 2]}
                   strokeWidth={selected.includes(g.name) ? 32 : 27}
                   pathLength="100"
                   strokeDasharray={`${Math.max(0, percent - 0.6)} ${100 - Math.max(0, percent - 0.6)}`}
@@ -1175,7 +1175,7 @@ function Donut({
           >
             <i
               style={{
-                background: COLORS[g.name] || ["#6d957b", "#d6ad76"][i % 2],
+                background: COLORS[g.name] || ["#57dfb7", "#ff559d"][i % 2],
                 opacity:
                   !selected.length || selected.includes(g.name) ? 1 : 0.35,
               }}
