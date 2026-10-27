@@ -479,11 +479,11 @@ export function AnalyticsWorkspace({
               }
             />
             <KPI
-              label="AGENCIES REPRESENTED"
+              label="AGENCY LABELS"
               value={String(agencyGroups.length)}
               detail="Distinct published agency labels"
               icon={<Database size={17} />}
-              trend="Multiple agencies may share a label"
+              trend="Agency aliases are not consolidated"
             />
             <KPI
               label="KEY-FIELD COVERAGE"

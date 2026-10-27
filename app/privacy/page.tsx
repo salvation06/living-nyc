@@ -34,7 +34,9 @@ export default function Privacy() {
           or remotely processed; this is not guaranteed offline playback.
         </li>
         <li>
-          Shared links contain program identifiers only. They do not contain
+          Shared links contain public program identifiers or report filters such
+          as category, agency, population label, and source dates. Private
+          keyword searches are omitted from report links. They do not contain
           chat text, ZIP inputs, or account information.
         </li>
         <li>
