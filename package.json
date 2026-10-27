@@ -1,1 +1,31 @@
-{"name":"living-nyc","version":"0.1.0","private":true,"scripts":{"dev":"next dev --hostname 127.0.0.1","build":"next build","start":"next start --hostname 127.0.0.1","typecheck":"tsc --noEmit","test":"tsx --test tests/*.test.ts","data:refresh":"node scripts/refresh-data.mjs"},"dependencies":{"next":"16.4.3","react":"^19.2.0","react-dom":"^19.2.0","@clerk/nextjs":"7.9.21","ai":"7.0.154","@ai-sdk/gateway":"4.0.127","lucide-react":"^0.577.0","zod":"^4.0.0"},"devDependencies":{"typescript":"^5.9.3","@types/node":"^22.0.0","@types/react":"^19.0.0","@types/react-dom":"^19.0.0","tsx":"^4.20.0"}}
+{
+  "name": "living-nyc",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "data:refresh": "node scripts/refresh-data.mjs"
+  },
+  "dependencies": {
+    "@ai-sdk/gateway": "4.0.127",
+    "@clerk/nextjs": "7.9.21",
+    "ai": "7.0.154",
+    "lucide-react": "^0.577.0",
+    "next": "16.4.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "prettier": "3.9.10",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.3"
+  }
+}
