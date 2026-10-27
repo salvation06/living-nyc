@@ -1,0 +1,44 @@
+# Living NYC
+
+A conversational interface to real NYC public programs, with a source-grounded program guide, opt-in browser voice, shareable collections, and dataset analytics.
+
+## Stack
+Next.js 16 App Router · React 19 · TypeScript · Clerk · Vercel AI SDK/Gateway · Zod · Lucide. Server Components carry source data to the interactive client. API routes validate inputs; private credentials stay server-side. No map-first interface or fabricated service locations.
+
+## Run
+```sh
+npm ci
+cp .env.example .env.local
+npm run dev
+```
+
+Public discovery works without provider credentials. Source-extract answers are explicitly labeled, not simulated AI. Saved programs persist in this browser; account synchronization is not implemented.
+
+## Authentication
+Clerk is integrated through the root provider, `proxy.ts`, sign-in/sign-up routes, and server session verification. A temporary Clerk development app was provisioned locally; its keys are ignored by Git and stored only in the Vercel preview environment.
+
+To release real production login, claim/create your Clerk application, enable **Email, Google, and Facebook** in its dashboard, configure provider consent/redirect URLs, and install production keys in Vercel. Facebook requires provider configuration and may require Meta review; this repository does not invent OAuth credentials or claim an unverified provider works. Email authentication delivery is managed by Clerk. Google sign-in is authentication only; no Gmail mailbox access is requested.
+
+Public browsing is anonymous. AI-generated answers require a verified Clerk session and a configured Gateway credential (API key or Vercel runtime OIDC). Configure `AI_MODEL` as needed; the default model was checked in the live Gateway catalog. The in-process allowance is 15 AI requests per user/hour and is **not a distributed production quota**. Before a broad public AI launch, add a durable shared limiter and Gateway spend controls. Keep automatic credit top-ups disabled unless explicitly desired.
+
+## Data and provenance
+The source is NYC Benefits Platform, dataset **kvhd-5fmu**, with 97 downloaded records at initial ingestion. The older **2j8u-wtju is historical and is deliberately not used**.
+
+```sh
+npm run data:refresh
+npm test
+npm run typecheck
+npm run build
+```
+
+`data/manifest.json` records source URL, fetch time, count, and SHA-256. Original HTML-bearing fields are stored in the snapshot and displayed only as inert text; the UI uses normalized plain text. Download time does not establish verification of program rules. No live capacity, appointment data, eligibility screening API, geospatial service-area validation, PostgreSQL, or community correction workflow is implemented yet. ZIP input supplies NYC context; programs are not falsely filtered by unsupported geographic claims.
+
+Source: https://data.cityofnewyork.us/d/kvhd-5fmu
+Terms: https://data.cityofnewyork.us/stories/s/Terms-of-Use/k9k7-3cje/
+Dataset content retains the source's applicable terms; no blanket license claim is made.
+
+## Voice and sharing
+Listen/pause/resume/stop uses browser SpeechSynthesis; voices and remote processing depend on the browser. Cloud Fish Audio TTS is a future adapter, not currently connected. Shared links carry public program IDs only, never conversation text or personal screening answers. The app does not intentionally persist chat history; provider/hosting retention still applies.
+
+## Verification
+Automated tests cover source IDs/provenance, normalization, safe URLs, category/search behavior, CSV formula injection, ZIP input shape, chat validation/origin checks, source-only fallback, and refusal to invent live availability. Typecheck and production build are required before release. Actual social sign-in and paid AI success must be verified separately with configured accounts.

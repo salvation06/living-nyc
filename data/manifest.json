@@ -1,0 +1,6 @@
+{
+  "source": "https://data.cityofnewyork.us/resource/kvhd-5fmu.json?$limit=1000",
+  "fetchedAt": "2026-10-27T04:16:53.181Z",
+  "records": 97,
+  "sha256": "389ca8cb4db5e4e40b8f101c21417204a493869bf5ddb18d205b76f129de3585"
+}
