@@ -37,6 +37,7 @@ import {
   type Program,
   type Category,
 } from "@/lib/catalog";
+import { AnalyticsWorkspace } from "./analytics-workspace";
 type PublicProgram = Omit<Program, "raw">;
 type Answer = {
   answer: string;
@@ -267,230 +268,239 @@ export function LivingApp({
           </div>
         </header>
         <main id="main-content">
-          <section className="hero">
-            <div className="hero-copy">
-              <div className="eyebrow">
-                <span /> A LITTLE DISCOVERY GOES A LONG WAY
-              </div>
-              <h1>
-                {view === "analytics" ? (
-                  <>
-                    Behind every card,
-                    <br />
-                    <em>real public data.</em>
-                  </>
-                ) : view === "saved" ? (
-                  <>
-                    Good finds.
-                    <br />
-                    <em>All in one place.</em>
-                  </>
-                ) : (
-                  <>
-                    Your city has more
-                    <br />
-                    <em>to offer than you think.</em>
-                  </>
-                )}
-              </h1>
-              <p>
-                {view === "analytics"
-                  ? "Look closer at the records, sources, and gaps behind the programs you discover."
-                  : view === "saved"
-                    ? "Keep useful programs close. Share the resources, keep your questions private."
-                    : "Discover overlooked programs, benefits, and support. Find something that speaks to your needs. Then, talk to it."}
-              </p>
-            </div>
-            <div className="hero-art" aria-hidden="true">
-              <span className="orbit orbit-one" />
-              <span className="orbit orbit-two" />
-              <span className="art-spark">✳</span>
-              <div className="art-bubble">
-                <span className="bubble-icon">
-                  <AudioLines size={25} />
-                </span>
-                <span>
-                  Hi, neighbor.<small>Let’s find your next good thing.</small>
-                </span>
-                <span className="bubble-dot" />
-              </div>
-              <div className="art-tag">
-                <span>✦</span> PUBLIC DATA, HUMAN CONVERSATIONS
-              </div>
-              <span className="art-cross">+</span>
-            </div>
-          </section>
-          <div className="search-section">
-            <div className="search-box">
-              <Search size={21} />
-              <input
-                aria-label="Search programs"
-                placeholder="What could you use a little help with?"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-              />
-              {query && (
-                <button
-                  className="icon-button"
-                  aria-label="Clear search"
-                  onClick={() => setQuery("")}
-                >
-                  <X size={16} />
-                </button>
-              )}
-              <span className="search-hint">Try “food” or “dental”</span>
-            </div>
-            <form className="zip-box" onSubmit={submitZip}>
-              <MapPin size={18} />
-              <input
-                aria-label="NYC ZIP code"
-                placeholder="Your ZIP"
-                inputMode="numeric"
-                maxLength={5}
-                value={zip}
-                onChange={(e) => {
-                  setZip(e.target.value.replace(/\D/g, ""));
-                  setZipError("");
-                }}
-              />
-              <button aria-label="Set ZIP code" type="submit">
-                <ArrowRight size={17} />
-              </button>
-            </form>
-          </div>
-          {zipError && (
-            <p className="error" role="alert">
-              {zipError}
-            </p>
+          {view === "analytics" && (
+            <AnalyticsWorkspace
+              programs={programs}
+              snapshot={snapshot}
+              open={open}
+            />
           )}
-          <div className="filter-row" aria-label="Program categories">
-            {CATEGORIES.map((c) => (
-              <button
-                key={c}
-                className={category === c ? "chip selected" : "chip"}
-                onClick={() => setCategory(c)}
-              >
-                {c === "All programs" && <Sparkles size={13} />} {c}
-              </button>
-            ))}
-          </div>
-          <div className="results-heading">
-            <div>
-              <h2>
-                {view === "analytics"
-                  ? "A closer look"
-                  : view === "saved"
-                    ? "Your saved programs"
-                    : collection.length
-                      ? "A collection shared with you"
-                      : "A few doors worth opening"}
-              </h2>
-              <p>
-                {filtered.length} programs · NYC source snapshot {snapshot}
-                {zip && isNYCZip(zip) ? " · ZIP context only" : ""}
-              </p>
+          <div hidden={view === "analytics"}>
+            <section className="hero">
+              <div className="hero-copy">
+                <div className="eyebrow">
+                  <span /> A LITTLE DISCOVERY GOES A LONG WAY
+                </div>
+                <h1>
+                  {view === "analytics" ? (
+                    <>
+                      Behind every card,
+                      <br />
+                      <em>real public data.</em>
+                    </>
+                  ) : view === "saved" ? (
+                    <>
+                      Good finds.
+                      <br />
+                      <em>All in one place.</em>
+                    </>
+                  ) : (
+                    <>
+                      Your city has more
+                      <br />
+                      <em>to offer than you think.</em>
+                    </>
+                  )}
+                </h1>
+                <p>
+                  {view === "analytics"
+                    ? "Look closer at the records, sources, and gaps behind the programs you discover."
+                    : view === "saved"
+                      ? "Keep useful programs close. Share the resources, keep your questions private."
+                      : "Discover overlooked programs, benefits, and support. Find something that speaks to your needs. Then, talk to it."}
+                </p>
+              </div>
+              <div className="hero-art" aria-hidden="true">
+                <span className="orbit orbit-one" />
+                <span className="orbit orbit-two" />
+                <span className="art-spark">✳</span>
+                <div className="art-bubble">
+                  <span className="bubble-icon">
+                    <AudioLines size={25} />
+                  </span>
+                  <span>
+                    Hi, neighbor.<small>Let’s find your next good thing.</small>
+                  </span>
+                  <span className="bubble-dot" />
+                </div>
+                <div className="art-tag">
+                  <span>✦</span> PUBLIC DATA, HUMAN CONVERSATIONS
+                </div>
+                <span className="art-cross">+</span>
+              </div>
+            </section>
+            <div className="search-section">
+              <div className="search-box">
+                <Search size={21} />
+                <input
+                  aria-label="Search programs"
+                  placeholder="What could you use a little help with?"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                />
+                {query && (
+                  <button
+                    className="icon-button"
+                    aria-label="Clear search"
+                    onClick={() => setQuery("")}
+                  >
+                    <X size={16} />
+                  </button>
+                )}
+                <span className="search-hint">Try “food” or “dental”</span>
+              </div>
+              <form className="zip-box" onSubmit={submitZip}>
+                <MapPin size={18} />
+                <input
+                  aria-label="NYC ZIP code"
+                  placeholder="Your ZIP"
+                  inputMode="numeric"
+                  maxLength={5}
+                  value={zip}
+                  onChange={(e) => {
+                    setZip(e.target.value.replace(/\D/g, ""));
+                    setZipError("");
+                  }}
+                />
+                <button aria-label="Set ZIP code" type="submit">
+                  <ArrowRight size={17} />
+                </button>
+              </form>
             </div>
-            {view === "analytics" ? (
-              <button className="text-button" onClick={exportCsv}>
-                <ArrowDownToLine size={16} /> Export CSV
-              </button>
-            ) : view === "saved" ? (
-              <button className="text-button" onClick={() => share()}>
-                <Share2 size={16} /> Share collection
-              </button>
-            ) : (
-              <span className="source-badge">
-                <span /> FROM NYC OPEN DATA
-              </span>
+            {zipError && (
+              <p className="error" role="alert">
+                {zipError}
+              </p>
+            )}
+            <div className="filter-row" aria-label="Program categories">
+              {CATEGORIES.map((c) => (
+                <button
+                  key={c}
+                  className={category === c ? "chip selected" : "chip"}
+                  onClick={() => setCategory(c)}
+                >
+                  {c === "All programs" && <Sparkles size={13} />} {c}
+                </button>
+              ))}
+            </div>
+            <div className="results-heading">
+              <div>
+                <h2>
+                  {view === "analytics"
+                    ? "A closer look"
+                    : view === "saved"
+                      ? "Your saved programs"
+                      : collection.length
+                        ? "A collection shared with you"
+                        : "A few doors worth opening"}
+                </h2>
+                <p>
+                  {filtered.length} programs · NYC source snapshot {snapshot}
+                  {zip && isNYCZip(zip) ? " · ZIP context only" : ""}
+                </p>
+              </div>
+              {view === "analytics" ? (
+                <button className="text-button" onClick={exportCsv}>
+                  <ArrowDownToLine size={16} /> Export CSV
+                </button>
+              ) : view === "saved" ? (
+                <button className="text-button" onClick={() => share()}>
+                  <Share2 size={16} /> Share collection
+                </button>
+              ) : (
+                <span className="source-badge">
+                  <span /> FROM NYC OPEN DATA
+                </span>
+              )}
+            </div>
+            {collection.length > 0 && (
+              <div className="collection-banner">
+                Viewing a shared public collection.{" "}
+                <Link href="/">Browse all programs →</Link>
+              </div>
+            )}
+            {view === "analytics" ? null : (
+              <div className="card-grid">
+                {filtered.map((p, i) => {
+                  const Icon = iconFor(p.category);
+                  return (
+                    <article
+                      className={`program-card tone-${p.category.toLowerCase()}`}
+                      key={p.id}
+                    >
+                      <div className="card-top">
+                        <span className="program-icon">
+                          <Icon size={23} />
+                        </span>
+                        <button
+                          className={
+                            "save-button " +
+                            (saved.includes(p.id) ? "is-saved" : "")
+                          }
+                          aria-label={`${saved.includes(p.id) ? "Unsave" : "Save"} ${p.name}`}
+                          aria-pressed={saved.includes(p.id)}
+                          onClick={() => save(p.id)}
+                        >
+                          <Bookmark
+                            size={19}
+                            fill={
+                              saved.includes(p.id) ? "currentColor" : "none"
+                            }
+                          />
+                        </button>
+                      </div>
+                      <div className="card-category">
+                        {p.category}
+                        {i < 3 && view === "discover" && (
+                          <span className="discovery-label">WORTH A LOOK</span>
+                        )}
+                      </div>
+                      <h3>
+                        <button onClick={() => open(p)}>{p.name}</button>
+                      </h3>
+                      <p className="card-title">{p.title}</p>
+                      <p className="card-description">{p.description}</p>
+                      <div className="card-meta">
+                        <span>
+                          <MapPin size={12} /> NYC program
+                        </span>
+                        <span>Requirements apply</span>
+                      </div>
+                      <button className="talk-button" onClick={() => open(p)}>
+                        <MessageCircle size={16} /> Talk to this program{" "}
+                        <ArrowUpRight size={16} />
+                      </button>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+            {!filtered.length && (
+              <div className="empty-state">
+                <Search size={30} />
+                <h3>
+                  {view === "saved"
+                    ? "Your collection starts with a good find."
+                    : "No matching programs in this snapshot."}
+                </h3>
+                <p>
+                  {view === "saved"
+                    ? "Use the bookmark on any program card. Saved items stay in this browser."
+                    : "Try a broader keyword or another category. Missing records do not mean services are unavailable."}
+                </p>
+                <button
+                  className="text-button"
+                  onClick={() => {
+                    setQuery("");
+                    setCategory("All programs");
+                    switchView("discover");
+                  }}
+                >
+                  Explore programs <ArrowRight size={15} />
+                </button>
+              </div>
             )}
           </div>
-          {collection.length > 0 && (
-            <div className="collection-banner">
-              Viewing a shared public collection.{" "}
-              <Link href="/">Browse all programs →</Link>
-            </div>
-          )}
-          {view === "analytics" ? (
-            <Analytics list={filtered} total={programs.length} open={open} />
-          ) : (
-            <div className="card-grid">
-              {filtered.map((p, i) => {
-                const Icon = iconFor(p.category);
-                return (
-                  <article
-                    className={`program-card tone-${p.category.toLowerCase()}`}
-                    key={p.id}
-                  >
-                    <div className="card-top">
-                      <span className="program-icon">
-                        <Icon size={23} />
-                      </span>
-                      <button
-                        className={
-                          "save-button " +
-                          (saved.includes(p.id) ? "is-saved" : "")
-                        }
-                        aria-label={`${saved.includes(p.id) ? "Unsave" : "Save"} ${p.name}`}
-                        aria-pressed={saved.includes(p.id)}
-                        onClick={() => save(p.id)}
-                      >
-                        <Bookmark
-                          size={19}
-                          fill={saved.includes(p.id) ? "currentColor" : "none"}
-                        />
-                      </button>
-                    </div>
-                    <div className="card-category">
-                      {p.category}
-                      {i < 3 && view === "discover" && (
-                        <span className="discovery-label">WORTH A LOOK</span>
-                      )}
-                    </div>
-                    <h3>
-                      <button onClick={() => open(p)}>{p.name}</button>
-                    </h3>
-                    <p className="card-title">{p.title}</p>
-                    <p className="card-description">{p.description}</p>
-                    <div className="card-meta">
-                      <span>
-                        <MapPin size={12} /> NYC program
-                      </span>
-                      <span>Requirements apply</span>
-                    </div>
-                    <button className="talk-button" onClick={() => open(p)}>
-                      <MessageCircle size={16} /> Talk to this program{" "}
-                      <ArrowUpRight size={16} />
-                    </button>
-                  </article>
-                );
-              })}
-            </div>
-          )}
-          {!filtered.length && (
-            <div className="empty-state">
-              <Search size={30} />
-              <h3>
-                {view === "saved"
-                  ? "Your collection starts with a good find."
-                  : "No matching programs in this snapshot."}
-              </h3>
-              <p>
-                {view === "saved"
-                  ? "Use the bookmark on any program card. Saved items stay in this browser."
-                  : "Try a broader keyword or another category. Missing records do not mean services are unavailable."}
-              </p>
-              <button
-                className="text-button"
-                onClick={() => {
-                  setQuery("");
-                  setCategory("All programs");
-                  switchView("discover");
-                }}
-              >
-                Explore programs <ArrowRight size={15} />
-              </button>
-            </div>
-          )}
           <footer>
             <div>
               <span className="footer-mark">✳</span> A city of possibilities. A
@@ -531,118 +541,6 @@ export function LivingApp({
         />
       )}
     </div>
-  );
-}
-function Analytics({
-  list,
-  total,
-  open,
-}: {
-  list: PublicProgram[];
-  total: number;
-  open: (p: PublicProgram) => void;
-}) {
-  const complete = list.filter(
-    (p) => p.eligibility && p.documents && p.apply,
-  ).length;
-  return (
-    <section className="analytics">
-      <div className="stat-grid">
-        <div>
-          <span>IN THIS VIEW</span>
-          <strong>
-            {list.length}
-            <small> / {total}</small>
-          </strong>
-          <p>Program records, not service capacity</p>
-        </div>
-        <div>
-          <span>KEY FIELDS PRESENT</span>
-          <strong>
-            {list.length ? Math.round((complete / list.length) * 100) : 0}
-            <small>%</small>
-          </strong>
-          <p>Eligibility, documents & application</p>
-        </div>
-        <div>
-          <span>SOURCE</span>
-          <strong>
-            NYC <small>Open Data</small>
-          </strong>
-          <p>Versioned local snapshot · English</p>
-        </div>
-      </div>
-      <div className="analytics-columns">
-        <section className="panel">
-          <h3>Programs by category</h3>
-          {CATEGORIES.slice(1).map((c) => {
-            const count = list.filter((p) => p.category === c).length;
-            return (
-              <div className="bar-row" key={c}>
-                <span>{c}</span>
-                <div>
-                  <span
-                    style={{
-                      width: `${list.length ? (count / list.length) * 100 : 0}%`,
-                    }}
-                  />
-                </div>
-                <b>{count}</b>
-              </div>
-            );
-          })}
-        </section>
-        <section className="panel">
-          <h3>What this dataset can tell you</h3>
-          <p>
-            Published program descriptions, eligibility text, application
-            routes, and source dates.
-          </p>
-          <h4>What it cannot establish</h4>
-          <p>
-            Live enrollment, ZIP-specific coverage, provider capacity, clinical
-            quality, or individual eligibility. Completeness is not accuracy.
-          </p>
-        </section>
-      </div>
-      <div className="table-wrap">
-        <table>
-          <caption className="sr-only">Filtered NYC program records</caption>
-          <thead>
-            <tr>
-              <th>Program / drilldown</th>
-              <th>Category</th>
-              <th>Source updated</th>
-              <th>Missing key fields</th>
-            </tr>
-          </thead>
-          <tbody>
-            {list.map((p) => (
-              <tr key={p.id}>
-                <td>
-                  <button onClick={() => open(p)}>
-                    {p.name}
-                    <ArrowUpRight size={13} />
-                  </button>
-                  <small>{p.id}</small>
-                </td>
-                <td>{p.category}</td>
-                <td>{p.updated || "Unknown"}</td>
-                <td>
-                  {[
-                    !p.eligibility && "Eligibility",
-                    !p.documents && "Documents",
-                    !p.apply && "Application",
-                  ]
-                    .filter(Boolean)
-                    .join(", ") || "None"}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </section>
   );
 }
 function ProgramDialog({

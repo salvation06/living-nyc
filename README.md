@@ -2,6 +2,10 @@
 
 A conversational interface to real NYC public programs, with a source-grounded program guide, opt-in browser voice, shareable collections, and dataset analytics.
 
+## Analytics Studio
+
+Open `/?view=analytics` for three linked report pages: Program landscape, People & programs, and Data health. Multi-select categories, population/agency slicers, date ranges, completeness filters, keyword search, clickable donut/bar/histogram/heatmap charts, detail blades, filtered CSV exports, and shareable public report state all use the canonical source records. Category/population facets retain alternatives while other slicers apply. Population counts overlap; source-update charts describe latest record edits, not service delivery over time. No fabricated borough, capacity, or outcome metrics are added.
+
 ## Stack
 Next.js 16 App Router · React 19 · TypeScript · Clerk · Vercel AI SDK/Gateway · Zod · Lucide. Server Components carry source data to the interactive client. API routes validate inputs; private credentials stay server-side. No map-first interface or fabricated service locations.
 

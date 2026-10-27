@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ClerkProvider } from "@clerk/nextjs";
 import "./globals.css";
+import "./analytics.css";
 export const metadata: Metadata = {
   title: "Living NYC — a little help, a real conversation.",
   description:
