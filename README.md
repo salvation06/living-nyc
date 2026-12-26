@@ -1,4 +1,12 @@
-# Living NYC
+# LivingBlocks
+
+**Where city data comes to life.**
+
+LivingBlocks is the broader project identity for the existing Living NYC pilot. The deployed application and historical PDF currently retain the Living NYC name. Existing implementation history is preserved; this documentation release does not claim new application features.
+
+- [Devpost entry and project story](docs/LIVINGBLOCKS_DEVPOST_ENTRY.md)
+- [Technical specification](docs/LIVINGBLOCKS_SPEC.md)
+- [Live NYC pilot](https://livingnyc.vercel.app/)
 
 A conversational interface to real NYC public programs, with a source-grounded program guide, opt-in browser voice, shareable collections, and dataset analytics.
 
