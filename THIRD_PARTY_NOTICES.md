@@ -17,7 +17,7 @@ The following license identifiers were read from installed package metadata. Pre
 
 | Package | Installed version | Upstream license |
 |---|---|---|
-| Next.js (`next`) | 16.4.3 | MIT |
+| Next.js (`next`) | 16.5.3 | MIT |
 | React (`react`) | 19.3.1 | MIT |
 | React DOM (`react-dom`) | 19.3.1 | MIT |
 | Zod (`zod`) | 4.6.7 | MIT |
