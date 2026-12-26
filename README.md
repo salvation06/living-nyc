@@ -9,6 +9,10 @@ LivingBlocks is the broader project identity for the existing Living NYC pilot. 
 - [Devpost visual showcase](docs/LIVINGBLOCKS_MEDIA.md)
 - [Live NYC pilot](https://livingnyc.vercel.app/)
 
+## License and hackathon attribution
+
+Original project materials retain reserved rights; see [LICENSE](LICENSE). This private repository is not offered under an open-source license. NYC source data and third-party software retain their own terms, documented in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). UrbanForge's published rules require attribution and significant AI-use disclosure, but do not mandate a particular code license. The public website remains available for demonstration.
+
 A conversational interface to real NYC public programs, with a source-grounded program guide, opt-in browser voice, shareable collections, and dataset analytics.
 
 ## Analytics Studio
