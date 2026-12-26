@@ -6,6 +6,7 @@ LivingBlocks is the broader project identity for the existing Living NYC pilot. 
 
 - [Devpost entry and project story](docs/LIVINGBLOCKS_DEVPOST_ENTRY.md)
 - [Technical specification](docs/LIVINGBLOCKS_SPEC.md)
+- [Devpost visual showcase](docs/LIVINGBLOCKS_MEDIA.md)
 - [Live NYC pilot](https://livingnyc.vercel.app/)
 
 A conversational interface to real NYC public programs, with a source-grounded program guide, opt-in browser voice, shareable collections, and dataset analytics.
